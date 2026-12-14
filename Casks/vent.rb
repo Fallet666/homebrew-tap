@@ -4,13 +4,15 @@ cask "vent" do
 
   url "https://github.com/Fallet666/vent/releases/download/v#{version}/Vent-#{version}.dmg"
   name "Vent"
-  desc "macOS fan speed controller with Apple Silicon support"
+  desc "Control Mac fans with a target temperature or saved profiles"
   homepage "https://github.com/Fallet666/vent"
 
   livecheck do
     url :url
     strategy :github_latest
   end
+
+  depends_on macos: ">= :ventura"
 
   auto_updates true
 
@@ -24,13 +26,13 @@ cask "vent" do
   ]
 
   caveats <<~EOS
-    Vent requires a privileged helper daemon for fan control.
+    Open Vent from Applications and click its menu bar icon.
+    On first launch, choose Install Helper and approve the administrator prompt.
 
-    Install it by launching the app and clicking "Install / Update"
-    in the menu-bar popover settings.
+    After upgrading, open Settings > General > Helper. If the versions differ,
+    choose Update Helper and confirm that both versions match.
+    Homebrew replaces the app only. The helper is installed separately.
 
-    Or install manually:
-
-        sudo /Applications/Vent.app/Contents/Resources/ventd --install
+    Before uninstalling Vent, select Auto and choose Uninstall Helper in Settings.
   EOS
 end
