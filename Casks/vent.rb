@@ -1,6 +1,6 @@
 cask "vent" do
-  version "1.3.14"
-  sha256 "a8ec12e00af90aa30101c65d4c71ee8398472d1de4f72125472ab83dadf000fe"
+  version "1.3.15"
+  sha256 "44643c0ea86b5e23a949f625026cd6f4358ce5c6d7696216c31037856ce0d92f"
 
   url "https://github.com/Fallet666/vent/releases/download/v#{version}/Vent-#{version}.dmg"
   name "Vent"
